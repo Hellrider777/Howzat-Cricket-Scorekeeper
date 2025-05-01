@@ -1,0 +1,396 @@
+body {
+  font-family: sans-serif;
+  margin: 20px;
+  background-color: #f9fafb;
+  color: #2e2e2e;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: #2a3439;
+  text-align: center;
+  margin-bottom: 15px;
+}
+#batting {
+  background-color: #ebebeb;
+  border-radius: 10px;
+}
+#batting h3,
+#bowling h3 {
+  text-align: center;
+}
+
+#bowling {
+  background-color: #ebebeb;
+}
+
+.scoreboard {
+  background-color: #e3e4e8;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(42, 52, 57, 0.2);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/*display score and innings*/
+
+.score-display {
+  font-size: 40px;
+  font-weight: bold;
+  color: #008080;
+  margin-bottom: 10px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.innings-display {
+  font-size: 25.6px;
+  color: #2e2e2e;
+  margin-bottom: 10px;
+  font-style: italic;
+  padding-bottom: 5px;
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: 1px solid #ffd180;
+}
+
+.target-display {
+  font-size: 25.6px;
+  color: #2e2e2e;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.2);
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+  background-color: #ffffff;
+  border: 1px solid #ffd180;
+}
+
+h3:first-of-type,
+h3:nth-of-type(2) {
+  color: #2a3439;
+  text-align: left;
+  margin-bottom: 10px;
+}
+
+h3:nth-of-type(2) {
+  margin-top: 20px;
+}
+
+/* table styling */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  border: 1px solid #dee2e6;
+}
+
+table th {
+  background-color: #f0f0f0;
+  color: #333;
+  font-weight: bold;
+  padding: 10px;
+  text-align: left;
+  border-bottom: 2px solid #ccc;
+}
+
+table td,
+table th {
+  padding: 8px;
+  border-right: 1px solid #eee;
+}
+
+table td:last-child,
+table th:last-child {
+  border-right: none;
+}
+
+table td:last-child,
+table th:last-child {
+  border-right: none;
+}
+
+/* striker and non-striker stats styling */
+
+#strikerTable {
+  font-weight: bold;
+  background-color: #43b3ae1a;
+}
+
+#strikerStats td,
+#nonStrikerStats td,
+#bowlerStats td {
+  text-align: center;
+}
+
+#strikerStats td:first-child,
+#nonStrikerStats td:first-child,
+#bowlerStats td:first-child {
+  font-weight: bold;
+  text-align: left;
+}
+
+#NonstrikerTable {
+  font-weight: bold;
+  background-color: #fff8dc;
+}
+
+/* buttons styling */
+
+.button-container,
+.button-row,
+.button-row-scorecard,
+.button-row-reset {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.button-row button,
+.button-row-scorecard button,
+#firstBatterInput button,
+#bowlerInput button,
+#nextBatterInput button,
+#nextInnings button,
+#endMatch button,
+#summary button {
+  background-color: #008080;
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin: 5px;
+}
+
+.button-row button:hover,
+.button-row-scorecard button:hover,
+#firstBatterInput button:hover,
+#bowlerInput button:hover,
+#nextBatterInput button:hover,
+#nextInnings button:hover,
+#summary button:hover {
+  background-color: #ffd180;
+  color: #2e2e2e;
+}
+
+.button-row button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* input fields styling */
+
+#firstBatterInput,
+#nextBatterInput,
+#bowlerInput {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+#firstBatterInput input[type='text'],
+#nextBatterInput input[type='text'],
+#bowlerInput input[type='text'] {
+  padding: 8px;
+  margin: 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+#nextBatterInput,
+#bowlerInput {
+  display: none;
+}
+
+/* nextInnings and endMatch styling */
+
+#nextInnings {
+  text-align: center;
+  margin-top: 20px;
+}
+
+#endMatch {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 15px;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+  margin-top: 20px;
+  text-align: center;
+}
+
+#endMatch h2 {
+  color: #721c24;
+  margin-top: 0;
+}
+
+#summary {
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* .......................... */
+/* stats container styling */
+/* .......................... */
+
+#inningsDisplay,
+#targetDisplay,
+#currentRunRate,
+#requiredRunRate {
+  background-color: #fff;
+  padding: 10px 15px;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e0e0e0;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+#inningsDisplay::before {
+  content: 'Innings: ';
+  font-weight: normal;
+  color: #6c757d;
+}
+
+#targetDisplay::before {
+  content: 'Target: ';
+  font-weight: normal;
+  color: #6c757d;
+}
+
+.button-row-reset button {
+  background-color: #d32f2f;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.button-row-reset button:hover {
+  background-color: #b71c1c;
+}
+
+/* commentary log styling */
+
+#FREEHIT {
+  background-color: #2ecc71;
+  color: white;
+  padding: 5px;
+  border: 2px solid #27ae60;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* .......................... */
+/* Commentary log container styling */
+/* .......................... */
+
+#commentary-log {
+  max-height: 300px;
+  overflow-y: auto;
+  border: 1px solid #ccc;
+  padding: 10px;
+  font-family: sans-serif;
+  font-size: 14px;
+}
+
+.commentary-entry {
+  background-color: #e3e4e8;
+  border-left: 4px solid #008080;
+  padding: 8px 12px;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  margin-bottom: 8px;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  transition: background-color 0.2s ease;
+}
+
+.commentary-entry span {
+  cursor: pointer;
+  color: #007bff;
+  text-decoration: underline;
+}
+
+#commentary-container button {
+  background-color: #43b3ae;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+/* .......................... */
+/* Batter and bowler stats container styling */
+/* .......................... */
+
+#strikerTable,
+#NonstrikerTable,
+#bowlerStats {
+  border: 1px solid teal;
+  border-collapse: collapse;
+}
+
+#strikerTable th,
+#NonstrikerTable th,
+#head1,
+#bowling th {
+  background-color: rgb(88, 119, 119);
+  color: white;
+  font-weight: bold;
+  padding: 10px;
+  text-align: center;
+}
+
+#strikerStats,
+#nonStrikerStats,
+#bowlerStats {
+  background-color: #f0f0f0;
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(42, 52, 57, 0.2);
+}
+#strikerTable td,
+#NonstrikerTable td,
+#bowlerStats td {
+  padding: 8px;
+  text-align: center;
+}
+
+#strikerTable td:nth-child(2),
+#strikerTable td:nth-child(3),
+#NonstrikerTable td:nth-child(2),
+#NonstrikerTable td:nth-child(3) {
+  background-color: #005f5f;
+  color: white;
+}
+
+/* Highlight specific columns in batter and bowler stats */
+#strikerTable th,
+#strikerTable td,
+#NonstrikerTable th,
+#NonstrikerTable td,
+#bowlerStats th,
+#bowlerStats td {
+  border: 1px solid #231414;
+  padding: 8px;
+}

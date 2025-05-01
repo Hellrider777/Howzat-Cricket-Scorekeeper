@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="live.css" />
+  </head>
+  <body>
+    <div id="inningsDisplay"></div>
+    <div id="targetDisplay"></div>
+    <div id="currentRunRate"></div>
+    <div id="requiredRunRate"></div>
+    <h2 id="overallScore">CSK 0/0 (0.0) vs RCB</h2>
+
+    <!-- Batter Table -->
+    <div id="batting">
+      <h3>Batting</h3>
+      <table>
+        <tr id="head1">
+          <td><strong>Batter</strong></td>
+          <td><strong>Runs</strong></td>
+          <td><strong>Balls</strong></td>
+          <td><strong>4s</strong></td>
+          <td><strong>6s</strong></td>
+          <td><strong>SR</strong></td>
+        </tr>
+
+        <tr>
+          <th id="strikerTable">Striker</th>
+        </tr>
+
+        <tr id="strikerStats">
+          <td></td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0.00</td>
+        </tr>
+        <tr>
+          <th id="NonstrikerTable">Non-Striker</th>
+        </tr>
+        <tr id="nonStrikerStats">
+          <td></td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0.00</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Bowling Section -->
+    <div id="bowling">
+      <h3>Bowling</h3>
+      <table>
+        <tr id="head2">
+          <th>Bowler</th>
+          <th>Overs</th>
+          <th>Maidens</th>
+          <th>Runs</th>
+          <th>Wickets</th>
+          <th>Economy</th>
+        </tr>
+        <tr id="bowlerStats">
+          <td>Bowler Name</td>
+          <td>0.0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0.00</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Scoring Buttons -->
+    <div class="button-row">
+      <button id="score0" onclick="updateScore(0)" disabled>0</button>
+      <button id="score1" onclick="updateScore(1)" disabled>1</button>
+      <button id="score2" onclick="updateScore(2)" disabled>2</button>
+      <button id="score3" onclick="updateScore(3)" disabled>3</button>
+      <button id="score4" onclick="updateScore(4)" disabled>4</button>
+      <button id="score6" onclick="updateScore(6)" disabled>6</button>
+      <button id="score_wide" onclick="updateScore(1,1)" disabled>WIDE</button>
+      <button id="noBall" onclick="updateScore(0,2)" disabled>NO BALL</button>
+      <button id="bye" onclick="updateScore(0,3)" disabled>BYE/LEG-BYE</button>
+      <button id="wicket" onclick="showWicketInput()" disabled>Wicket</button>
+      <div id="FREEHIT" style="display: none">FREEHIT</div>
+    </div>
+
+    <!-- Wicket Input -->
+    <div id="firstBatterInput">
+      <input
+        type="text"
+        id="firstBatterName1"
+        placeholder="First Batter(Striker)"
+      />
+      <input
+        type="text"
+        id="firstBatterName2"
+        placeholder="Second Batter(Non-striker)"
+      />
+      <button onclick="addFirstBatters()">Add</button>
+    </div>
+
+    <div id="bowlerInput">
+      <input type="text" id="bowlerName" placeholder="Enter Bowler Name" />
+      <button onclick="changeBowler()">Add Bowler</button>
+    </div>
+
+    <div id="nextBatterInput" style="display: none">
+      <input type="text" id="nextBatterName" placeholder="Next Batter Name" />
+      <button onclick="addNextBatter()">Add Batter</button>
+    </div>
+
+    <div id="nextInnings" style="display: none">
+      <button onclick="nextInnings()">Next Innings</button>
+    </div>
+
+    <div id="endMatch" style="display: none">
+      <h2>Match Ended</h2>
+      <p></p>
+      <a href="summary.html"> <button>Go to result</button></a>
+    </div>
+
+    <div id="summary" style="display: none">
+      <a href="summary.html"> <button>Go to result</button></a>
+    </div>
+
+    <!-- Scorecard Navigation -->
+    <div class="button-row-scorecard">
+      <a href="scorecard.html"><button>Go to Scorecard</button></a>
+    </div>
+    <br /><br /><br />
+    <div class="button-row-reset">
+      <a href="setup.html"
+        ><button onclick="resetMatch()">Reset Match</button></a
+      >
+    </div>
+
+    <div id="commentary-container">
+      <h3 style="text-align: center">Live Commentary</h3>
+      <div id="commentary-log"></div>
+      <button onclick="resetFilter()">Show All</button>
+    </div>
+
+    <script src="score.js"></script>
+    <script src="atyle.js"></script>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Match Summary</title>
+    <link rel="stylesheet" href="summary.css" />
+  </head>
+  <body>
+    <h1>Match Summary</h1>
+    <div id="matchSummaryContent"></div>
+    <div class="button-container">
+      <a href="live.html"><button>Go Back to Match</button></a>
+      <a href="setup.html"
+        ><button onclick="resetMatch()">Reset Match</button></a
+      >
+    </div>
+
+    <script>
+      function displaySummary() {
+        const summaryDataJSON = localStorage.getItem('matchSummaryData');
+        const summaryContentDiv = document.getElementById(
+          'matchSummaryContent'
+        );
+
+        if (summaryDataJSON) {
+          const summaryData = JSON.parse(summaryDataJSON);
+          let summaryHTML = `<p><strong>Result:</strong> ${summaryData.result}</p>`;
+          if (summaryData.highestScorer) {
+            summaryHTML += `<p><strong>Most Runs:</strong> ${summaryData.highestScorer} (${summaryData.highestScorerRuns} runs)</p>`;
+          }
+          if (summaryData.mostEconomicBowler) {
+            summaryHTML += `<p><strong>Most Economic Bowler:</strong> ${summaryData.mostEconomicBowler} (Economy: ${summaryData.mostEconomicEconomy})</p>`;
+          }
+          summaryContentDiv.innerHTML = summaryHTML;
+        } else {
+          summaryContentDiv.innerHTML = '<p>No summary data available.</p>';
+        }
+      }
+      window.onload = displaySummary;
+    </script>
+  </body>
+</html>

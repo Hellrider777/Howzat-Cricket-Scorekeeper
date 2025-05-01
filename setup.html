@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Howzatt! Cricket Scorekeeper</title>
+    <link rel="stylesheet" href="setup.css" />
+    <script src="score.js"></script>
+  </head>
+  <body>
+    <div class="setup" id="setup">
+      <h1 class="main-heading">Howzatt! Cricket Scorekeeper</h1>
+
+      <h2>Match Setup</h2>
+
+      <label>Team 1</label><br />
+      <input type="text" id="team1" /><br /><br />
+
+      <label>Team 2</label><br />
+      <input type="text" id="team2" /><br /><br />
+
+      <label>Toss Winner:</label><br />
+      <select id="tossWinner">
+        <option value="Team 1">Team 1</option>
+        <option value="Team 2">Team 2</option></select
+      ><br /><br />
+
+      <label>Toss Decision:</label><br />
+      <select id="tossDecision">
+        <option value="Bat">Bat</option>
+        <option value="Bowl">Bowl</option></select
+      ><br /><br />
+
+      <label for="overs">Number of Overs:</label>
+      <input
+        type="number"
+        id="overs"
+        name="overs"
+        value="2"
+        min="1"
+      /><br /><br />
+
+      <a href="live.html">
+        <button onclick="startMatch()">Start Match</button>
+      </a>
+    
+
+    <div class="credits">
+      Created By <strong>Aditya Adhana</strong>, <em>24B0901</em>, IITB CSE
+    </div>
+    </divclass>
+  </body>
+</html>

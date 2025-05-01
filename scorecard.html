@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Match Scorecard</title>
+    <link rel="stylesheet" href="scorecard.css" />
+  </head>
+  <body>
+    <h1>Match Scorecard</h1>
+
+    <div class="button-container">
+      <a href="live.html"><button>← Back to Live</button></a>
+      <button id="showInnings1">Innings 1</button>
+      <button id="showInnings2">Innings 2</button>
+    </div>
+
+    <div id="innings1Scorecard">
+      <h2>Innings 1</h2>
+      <h3>Batting</h3>
+      <table id="innings1Batting">
+        <thead>
+          <tr>
+            <th>Batter</th>
+            <th>Runs</th>
+            <th>Balls</th>
+            <th>4s</th>
+            <th>6s</th>
+            <th>SR</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <h3>Bowling</h3>
+      <table id="innings1Bowling">
+        <thead>
+          <tr>
+            <th>Bowler</th>
+            <th>Overs</th>
+            <th>Maidens</th>
+            <th>Runs</th>
+            <th>Wickets</th>
+            <th>Economy</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div id="innings2Scorecard" style="display: none">
+      <h2>Innings 2</h2>
+      <h3>Batting</h3>
+      <table id="innings2Batting">
+        <thead>
+          <tr>
+            <th>Batter</th>
+            <th>Runs</th>
+            <th>Balls</th>
+            <th>4s</th>
+            <th>6s</th>
+            <th>SR</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <h3>Bowling</h3>
+      <table id="innings2Bowling">
+        <thead>
+          <tr>
+            <th>Bowler</th>
+            <th>Overs</th>
+            <th>Maidens</th>
+            <th>Runs</th>
+            <th>Wickets</th>
+            <th>Economy</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <script>
+      function loadScorecard() {
+        const matchState = localStorage.getItem('matchState');
+        if (!matchState) {
+          document.body.innerHTML = '<p>No match data found.</p>';
+          return;
+        }
+        const state = JSON.parse(matchState);
+
+        const innings1BattingTableBody = document
+          .getElementById('innings1Batting')
+          .getElementsByTagName('tbody')[0];
+        const innings1BowlingTableBody = document
+          .getElementById('innings1Bowling')
+          .getElementsByTagName('tbody')[0];
+        const innings2BattingTableBody = document
+          .getElementById('innings2Batting')
+          .getElementsByTagName('tbody')[0];
+        const innings2BowlingTableBody = document
+          .getElementById('innings2Bowling')
+          .getElementsByTagName('tbody')[0];
+
+        // Clear existing table rows
+        innings1BattingTableBody.innerHTML = '';
+        innings1BowlingTableBody.innerHTML = '';
+        innings2BattingTableBody.innerHTML = '';
+        innings2BowlingTableBody.innerHTML = '';
+
+        const firstInningsBatters = {};
+        const secondInningsBatters = {};
+        const firstInningsBowlers = {};
+        const secondInningsBowlers = {};
+
+        // Separate stats based on the innings number recorded in the stats
+
+        const innings = state.innings;
+        const innings1BatterStats = state.innings1BatterStats;
+        const innings1BowlerStats = state.innings1BowlerStats;
+
+        for (const playerName in state.batterStats) {
+          if (innings === 1) {
+            if (state.batterStats[playerName].innings === 1) {
+              firstInningsBatters[playerName] = state.batterStats[playerName];
+            }
+          }
+          if (innings === 2 || innings === 3) {
+            for (const playerN in innings1BatterStats) {
+              firstInningsBatters[playerN] = innings1BatterStats[playerN];
+            }
+          }
+          if (state.batterStats[playerName].innings === 2) {
+            secondInningsBatters[playerName] = state.batterStats[playerName];
+          }
+        }
+
+        for (const bowlerName in state.bowlerStats) {
+          if (innings === 1) {
+            if (state.bowlerStats[bowlerName].innings === 1) {
+              firstInningsBowlers[bowlerName] = state.bowlerStats[bowlerName];
+            }
+          }
+          if (innings === 2 || innings === 3) {
+            for (const playerN in innings1BowlerStats) {
+              firstInningsBowlers[playerN] = innings1BowlerStats[playerN];
+            }
+          }
+          if (state.bowlerStats[bowlerName].innings === 2) {
+            secondInningsBowlers[bowlerName] = state.bowlerStats[bowlerName];
+          }
+        }
+
+        function populateBattingTable(batters, tableBody) {
+          for (const batterName in batters) {
+            const batter = batters[batterName];
+            const row = tableBody.insertRow();
+            const sr =
+              batter.balls > 0
+                ? ((batter.runs / batter.balls) * 100).toFixed(2)
+                : '0.00';
+            const status = batter.isOut ? 'Out' : 'Not Out';
+            row.insertCell().textContent = batterName;
+            row.insertCell().textContent = batter.runs;
+            row.insertCell().textContent = batter.balls;
+            row.insertCell().textContent = batter.fours;
+            row.insertCell().textContent = batter.sixes;
+            row.insertCell().textContent = sr;
+            row.insertCell().textContent = status;
+          }
+        }
+
+        function populateBowlingTable(bowlers, tableBody) {
+          for (const bowlerName in bowlers) {
+            const bowler = bowlers[bowlerName];
+            const row = tableBody.insertRow();
+            let k = bowler.balls - 1;
+            const overs = Math.floor(k / 6) + '.' + (k % 6);
+            const economy =
+              bowler.balls > 0
+                ? (bowler.runs / (bowler.balls / 6)).toFixed(2)
+                : '0.00';
+            row.insertCell().textContent = bowlerName;
+            row.insertCell().textContent = overs;
+            row.insertCell().textContent = bowler.maidens || 0;
+            row.insertCell().textContent = bowler.runs;
+            row.insertCell().textContent = bowler.wickets || 0;
+            row.insertCell().textContent = economy;
+          }
+        }
+
+        populateBattingTable(
+          firstInningsBatters,
+          document
+            .getElementById('innings1Batting')
+            .getElementsByTagName('tbody')[0]
+        );
+        populateBowlingTable(
+          firstInningsBowlers,
+          document
+            .getElementById('innings1Bowling')
+            .getElementsByTagName('tbody')[0]
+        );
+        populateBattingTable(secondInningsBatters, innings2BattingTableBody);
+        populateBowlingTable(secondInningsBowlers, innings2BowlingTableBody);
+
+        // Button functionality to switch between innings (remains the same)
+        document
+          .getElementById('showInnings1')
+          .addEventListener('click', () => {
+            document.getElementById('innings1Scorecard').style.display =
+              'block';
+            document.getElementById('innings2Scorecard').style.display = 'none';
+          });
+
+        document
+          .getElementById('showInnings2')
+          .addEventListener('click', () => {
+            document.getElementById('innings1Scorecard').style.display = 'none';
+            document.getElementById('innings2Scorecard').style.display =
+              'block';
+          });
+
+        // Initially show the scorecard based on the current innings (remains the same)
+        if (state.innings === 2) {
+          document.getElementById('innings1Scorecard').style.display = 'none';
+          document.getElementById('innings2Scorecard').style.display = 'block';
+        } else {
+          document.getElementById('innings1Scorecard').style.display = 'block';
+          document.getElementById('innings2Scorecard').style.display = 'none';
+        }
+      }
+
+      loadScorecard();
+    </script>
+  </body>
+</html>

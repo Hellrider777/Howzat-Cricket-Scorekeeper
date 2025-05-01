@@ -1,0 +1,113 @@
+body {
+  font-family: sans-serif;
+}
+h2 {
+  margin-top: 20px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+th,
+td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+th {
+  background-color: #f2f2f2;
+}
+.button-container {
+  margin-bottom: 10px;
+}
+body {
+  font-family: sans-serif;
+  margin: 20px;
+  background-color: #f4f4f4;
+  color: #333;
+}
+
+h1,
+h2,
+h3 {
+  color: #43b3ae;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.button-container {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  justify-content: center;
+}
+
+.button-container button {
+  background-color: #6c757d;
+  color: white;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.button-container button:hover {
+  background-color: #545b62;
+}
+
+.button-container a {
+  text-decoration: none;
+}
+
+#innings1Scorecard,
+#innings2Scorecard {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+#innings1Scorecard h2,
+#innings2Scorecard h2 {
+  color: #28a745;
+  text-align: left;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+#innings1Scorecard h3,
+#innings2Scorecard h3 {
+  color: #43b3ae;
+  text-align: left;
+  margin-top: 15px;
+  margin-bottom: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  margin-bottom: 15px;
+}
+
+thead th {
+  background-color: rgb(88, 119, 119);
+  color: white;
+  padding: 10px;
+  text-align: center;
+  border: 1px solid rgb(88, 119, 119);
+}
+
+tbody td {
+  border: 1px solid #dee2e6;
+  padding: 8px;
+  text-align: center;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}

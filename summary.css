@@ -1,0 +1,91 @@
+body {
+  font-family: sans-serif;
+  margin: 0;
+  background-color: #f4f4f4;
+  color: #333;
+  display: flex;
+  flex-direction: column; /* Arrange items vertically */
+  align-items: center; /* Center items horizontally */
+  min-height: 100vh;
+  padding: 20px; /* Add some padding around the content */
+  box-sizing: border-box; /* Include padding in element's total width and height */
+}
+
+h1 {
+  color: #43b3ae;
+  font-size: 2.5em;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+/* Enhanced styles for the summary text */
+#matchSummaryContent {
+  background-color: #f9f9f9; /* Light, soft background */
+  padding: 35px; /* Increased padding for spaciousness */
+  border-radius: 12px; /* More pronounced rounded corners */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08); /* Softer, wider shadow */
+  width: 85%; /* Slightly wider container */
+  max-width: 700px;
+  margin-bottom: 40px; /* Increased bottom margin */
+  text-align: center; /* Center align the content within the box */
+}
+
+#matchSummaryContent p {
+  font-size: 1.25em; /* Slightly larger font size */
+  line-height: 1.9; /* Increased line height for better readability */
+  margin-bottom: 25px; /* More space between paragraphs */
+  color: #4a4a4a; /* Darker, more elegant text color */
+  opacity: 0.9; /* Slightly reduce opacity for a softer look */
+  letter-spacing: 0.01em; /* Subtle letter spacing */
+}
+
+#matchSummaryContent strong {
+  font-weight: 700; /* Bolder strong text */
+  color: #2e7d32; /* Vibrant green for emphasis */
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.05); /* Subtle text shadow for depth */
+}
+
+#matchSummaryContent p:first-child {
+  font-size: 1.4em; /* Make the result stand out more */
+  color: #1976d2; /* Blue for the winning result */
+  font-weight: 600;
+}
+
+/* Style for the "Most Runs" and "Most Economic Bowler" lines */
+#matchSummaryContent p:not(:first-child) strong {
+  color: #e65100; /* Orange for key stats */
+}
+
+#matchSummaryContent p span {
+  font-style: italic; /* Slightly italicize the details */
+  color: #757575;
+}
+
+.button-container {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.button-container a,
+.button-container button {
+  text-decoration: none;
+  background-color: teal;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.button-container a:hover,
+.button-container button:hover {
+  background-color: #545b62;
+}
+
+.button-row-reset {
+  text-align: center; /* Center the reset button */
+  margin-bottom: 20px;
+}
